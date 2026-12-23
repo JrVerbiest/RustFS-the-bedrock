@@ -1,0 +1,73 @@
+# The data products this store manages, one per line — COMMITTED EXAMPLE.
+#
+# The store reads bootstrap/buckets.conf, which is gitignored: the buckets a
+# deployment carries are that deployment's business, the same way its .env is.
+# `make` copies this file into place the first time buckets.conf is missing.
+# Declare YOUR data products in buckets.conf; edit this file only to change the
+# example everyone starts from.
+#
+# Format:
+#
+#   <bucket>  <noncurrent-version expiry in days>  [consumers]
+#
+# This file is the single source of truth. The bootstrap creates from it, the
+# credential helper generates from it, the smoke test asserts against it.
+#
+# ── One bucket per data product ──────────────────────────────────────────────
+#
+# A bucket is named dp-<data-product-name>: dp- plus the name of the data
+# product, in lowercase letters, digits and hyphens, 63 characters at most for
+# the whole name. Any other name stops the bootstrap before it changes
+# anything. Pick the name once: renaming a data product means a new bucket.
+#
+# Every bucket has the same two prefixes:
+#
+#   internal/           The team's own data: raw files, work in progress, load
+#                       state. No consumer key can list or read it.
+#   external/<asset>/   What is shared, one folder per shareable dataset.
+#
+# ── Keys ─────────────────────────────────────────────────────────────────────
+#
+#   producer          Always created. Put/get/list under internal/ and
+#                     external/, no delete, and no writing anywhere else in the
+#                     bucket. The key the load job gets.
+#
+#   consumer <name>   One per name in the third column, comma-separated. Each
+#                     gets its OWN read-only key on external/, so a compromised
+#                     or retired reader is revoked on its own rather than by
+#                     rotating a key every reader shares. Names are lowercase
+#                     [a-z0-9_]. Readers cannot list or open old versions, so
+#                     a file you delete or replace is gone for them.
+#
+#   dp-example  730  reporting,notebooks
+#
+# gives DP_EXAMPLE_PRODUCER_KEY / _SECRET, DP_EXAMPLE_CONSUMER_REPORTING_KEY /
+# _SECRET and DP_EXAMPLE_CONSUMER_NOTEBOOKS_KEY / _SECRET.
+#
+# Leave the third column out and the data product shares nothing: no reader key
+# exists, so there is no credential anywhere that could be handed to a reader.
+#
+# A consumer reads ALL of external/. To share one dataset with someone who must
+# not see another, make them separate data products.
+#
+# ── Retention ────────────────────────────────────────────────────────────────
+#
+# The expiry column applies to NON-CURRENT object versions only — the history
+# left behind when a write overwrites an object. Current objects are never
+# expired automatically, because silently deleting data someone is mid-analysis
+# on is worse than keeping it. Deleting current data is a deliberate operator
+# action.
+#
+# ── Adding a data product ────────────────────────────────────────────────────
+#
+#   1. add a line to bootstrap/buckets.conf   (not to this .example file)
+#   2. make secrets     (appends and fills the credentials it needs)
+#   3. make bootstrap
+#   4. make test
+#
+# Renaming or removing a line does NOT delete anything. The bootstrap's drift
+# report names what is left over; retire it by hand with the root credentials.
+
+# bucket              days  consumers
+dp-example            730   reporting,notebooks
+dp-example-private    730

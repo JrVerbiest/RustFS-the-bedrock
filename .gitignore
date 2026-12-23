@@ -1,0 +1,29 @@
+# Secrets and local settings. Never commit these: .env holds every password.
+.env
+.env.*
+!.env.example
+.envrc
+
+# Your own data products. The committed example is buckets.conf.example.
+bootstrap/buckets.conf
+
+# Backups hold every file and key in the store. See 'Back up' in docs/guide.md.
+bedrock-backup*
+
+# Sample file made while following docs/guide.md, part 1.
+/orders.csv
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+
+# Operating system and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Written by Quarto; holds paths of this computer.
+/.luarc.json
