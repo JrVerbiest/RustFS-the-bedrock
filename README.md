@@ -1,6 +1,5 @@
 # RustFS — the bedrock
 
-[![Status: work in progress](https://img.shields.io/badge/status-work%20in%20progress-yellow.svg)](#rustfs--the-bedrock)
 [![RustFS](https://img.shields.io/badge/RustFS-1.1.0-orange.svg)](https://rustfs.com)
 [![Docker Compose](https://img.shields.io/badge/orchestration-Docker%20Compose-2496ED.svg)](https://docs.docker.com/compose/)
 [![uv](https://img.shields.io/badge/managed%20with-uv-de5fe9.svg)](https://docs.astral.sh/uv/)
