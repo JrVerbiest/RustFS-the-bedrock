@@ -12,11 +12,9 @@ its own bucket, one key that can write to it, and a read-only key for every
 reader you name.
 
 > [!WARNING]
-> **Do not use this store in production.** It is made for local development and
-> testing on one computer, and for nothing else.
+> **Do not use this store in production. RustFS - the bedrock is made for trying things out on one computer, and for nothing else.**
 >
-> Never put production data in it, and never keep the only copy of a file here.
-> If the disk fails, everything in the store is lost.
+> It makes no backups, and the files in it are not encrypted, which means not scrambled for outsiders. Do not put confidential data in it, and never keep the only copy of a file there.
 
 ## Limitations
 
